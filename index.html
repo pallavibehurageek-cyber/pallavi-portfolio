@@ -84,7 +84,7 @@
     <div class="section-wrap">
       <div class="section-heading">
         <div><div class="section-label"><span>02</span> SELECTED ENGINEERING WORK</div><h2>Projects with <em>implementation detail.</em></h2></div>
-        <p class="heading-aside">A curated set of digital design and hardware acceleration projects. Open each project for architecture, implementation and validation notes.</p>
+        <p class="heading-aside">Ranked by engineering depth, implementation evidence and relevance to RTL, verification and hardware-acceleration roles. Each card links to its source, design notes and validation status.</p>
       </div>
 
       <div class="project-filters" role="group" aria-label="Filter projects">
@@ -96,34 +96,9 @@
         <button class="filter" data-filter="research" aria-pressed="false">AI/ML research</button>
       </div>
 
-      <article class="project-card featured-project" data-category="accelerator architecture">
-        <div class="project-art art-soc">
-          <div class="art-top"><span>PROJECT 01</span><span>AI HARDWARE / PHYSICAL DESIGN</span></div>
-          <div class="soc-diagram"><div class="soc-block cpu">8 × 8<br/><small>PE ARRAY</small></div><div class="soc-bus">WEIGHT-STATIONARY<br/>DATAFLOW</div><div class="soc-peripherals"><span>64 PEs</span><span>MAC / CYCLE</span><span>RTL → GDS</span></div></div>
-          <div class="art-bottom"><span>SYSTEMVERILOG</span><span>SKY130 · ASAP7</span></div>
-        </div>
-        <div class="featured-content">
-          <div class="project-kicker">SYSTEMVERILOG · 64 PROCESSING ELEMENTS · RTL-TO-GDS</div>
-          <h3>8×8 Weight-Stationary Systolic Array</h3>
-          <p class="project-summary">A 64-processing-element matrix-compute accelerator using weight-stationary dataflow. Activations move across the array while partial sums accumulate through the processing elements, reducing repeated weight movement.</p>
-          <div class="metric-grid">
-            <div><b>64</b><span>PROCESSING ELEMENTS</span></div>
-            <div><b>80 / 80</b><span>DIRECTED CHECKS REPORTED</span></div>
-            <div><b>500 MHz</b><span>ASAP7 RUN REPORTED*</span></div>
-          </div>
-          <div class="detail-columns">
-            <div><b>Architecture</b><p>Eight-by-eight weight-stationary array; each processing element performs a multiply-accumulate operation per cycle.</p></div>
-            <div><b>Implementation</b><p>SystemVerilog RTL, self-checking simulation, and process-specific physical-design experiments using open-source EDA tools.</p></div>
-            <div><b>Status</b><p>Caravel tapeout-track precheck is 8/13 passing. The ASAP7 PDN analysis also records an unresolved worst-case IR-drop issue. Tapeout approval and fabrication are not claimed.</p></div>
-          </div>
-          <p class="fine-print">*500 MHz is the repository-reported ASAP7 result. Process-node results are specific to their documented flows and are not a normalized cross-node comparison.</p>
-          <a class="project-link" href="https://github.com/pallavibehurageek-cyber/8x8-Weight-Stationary-Systolic-Array" target="_blank" rel="noreferrer">Explore RTL, reports and physical-design artifacts <span>↗</span></a>
-        </div>
-      </article>
-
       <article class="project-card featured-project" data-category="accelerator">
         <div class="project-art art-fft">
-          <div class="art-top"><span>PROJECT 02</span><span>DSP ARCHITECTURE</span></div>
+          <div class="art-top"><span>PROJECT 01</span><span>DSP ARCHITECTURE</span></div>
           <div class="fft-visual"><div class="fft-wave"></div><div class="fft-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fft-label">N = 4096</div></div>
           <div class="art-bottom"><span>RADIX-16³</span><span>CONTINUOUS FLOW</span><span>FFT ↔ IFFT</span></div>
         </div>
@@ -143,6 +118,31 @@
           </div>
           <p class="fine-print">*The 54.7% figure is a repository-reported pre-clock-tree power estimate at 100% occupancy under the documented flow.</p>
           <a class="project-link" href="https://github.com/pallavibehurageek-cyber/Jointly-Optimized-Continuous-Flow-4096-Point-FFT-IFFT-Accelerator" target="_blank" rel="noreferrer">Explore source, reports and simulation artifacts <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card featured-project" data-category="accelerator architecture">
+        <div class="project-art art-soc">
+          <div class="art-top"><span>PROJECT 02</span><span>AI HARDWARE / PHYSICAL DESIGN</span></div>
+          <div class="soc-diagram"><div class="soc-block cpu">8 × 8<br/><small>PE ARRAY</small></div><div class="soc-bus">WEIGHT-STATIONARY<br/>DATAFLOW</div><div class="soc-peripherals"><span>64 PEs</span><span>MAC / CYCLE</span><span>RTL → GDS</span></div></div>
+          <div class="art-bottom"><span>SYSTEMVERILOG</span><span>SKY130 · ASAP7</span></div>
+        </div>
+        <div class="featured-content">
+          <div class="project-kicker">SYSTEMVERILOG · 64 PROCESSING ELEMENTS · RTL-TO-GDS</div>
+          <h3>8×8 Weight-Stationary Systolic Array</h3>
+          <p class="project-summary">A 64-processing-element matrix-compute accelerator using weight-stationary dataflow. Activations move across the array while partial sums accumulate through the processing elements, reducing repeated weight movement.</p>
+          <div class="metric-grid">
+            <div><b>64</b><span>PROCESSING ELEMENTS</span></div>
+            <div><b>80 / 80</b><span>DIRECTED CHECKS REPORTED</span></div>
+            <div><b>500 MHz</b><span>ASAP7 RUN REPORTED*</span></div>
+          </div>
+          <div class="detail-columns">
+            <div><b>Architecture</b><p>Eight-by-eight weight-stationary array; each processing element performs a multiply-accumulate operation per cycle.</p></div>
+            <div><b>Implementation</b><p>SystemVerilog RTL, self-checking simulation, and process-specific physical-design experiments using open-source EDA tools.</p></div>
+            <div><b>Status</b><p>Caravel tapeout-track precheck is 8/13 passing. The ASAP7 PDN analysis also records an unresolved worst-case IR-drop issue. Tapeout approval and fabrication are not claimed.</p></div>
+          </div>
+          <p class="fine-print">*500 MHz is the repository-reported ASAP7 result. Process-node results are specific to their documented flows and are not a normalized cross-node comparison.</p>
+          <a class="project-link" href="https://github.com/pallavibehurageek-cyber/8x8-Weight-Stationary-Systolic-Array" target="_blank" rel="noreferrer">Explore RTL, reports and physical-design artifacts <span>↗</span></a>
         </div>
       </article>
 
@@ -245,9 +245,57 @@
   <section class="skills-section" id="skills">
     <div class="section-wrap">
       <div class="section-heading">
-        <div><div class="section-label"><span>04</span> TECHNICAL TOOLKIT</div><h2>Tools, languages &amp; <em>methods.</em></h2></div>
+        <div><div class="section-label"><span>04</span> TECHNICAL TOOLKIT</div><h2>Languages, tools &amp; <em>methods.</em></h2></div>
         <p class="heading-aside">Grouped by how they appear in my project work, rather than as one long list of technologies.</p>
       </div>
+      <div class="stack-heading">
+        <span class="section-label">LANGUAGES STACK</span>
+        <h3>HDL first. Software and scripting alongside it.</h3>
+        <p>Languages are separated from the tools that compile, simulate, synthesize or analyse the designs.</p>
+      </div>
+      <div class="language-stack">
+        <article class="language-card">
+          <span class="language-index">01 · HARDWARE DESCRIPTION</span>
+          <h4>HDL / RTL</h4>
+          <div class="stack-logos">
+            <img src="https://img.shields.io/badge/Verilog-2563EB?style=for-the-badge" alt="Verilog">
+            <img src="https://img.shields.io/badge/SystemVerilog-1D4ED8?style=for-the-badge" alt="SystemVerilog">
+            <img src="https://img.shields.io/badge/VHDL-4338CA?style=for-the-badge" alt="VHDL">
+          </div>
+          <p>RTL modules, datapaths, control logic, memory-mapped IP and verification testbenches.</p>
+        </article>
+        <article class="language-card">
+          <span class="language-index">02 · PROGRAMMING</span>
+          <h4>Software</h4>
+          <div class="stack-logos">
+            <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+            <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black" alt="C">
+            <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++">
+          </div>
+          <p>Simulation utilities, architecture models, experiment scripts, firmware and algorithm development.</p>
+        </article>
+        <article class="language-card">
+          <span class="language-index">03 · LOW-LEVEL PROGRAMMING</span>
+          <h4>Assembly &amp; scripting</h4>
+          <div class="stack-logos">
+            <img src="https://img.shields.io/badge/RISC--V_Assembly-334155?style=for-the-badge" alt="RISC-V Assembly">
+            <img src="https://img.shields.io/badge/Tcl-475569?style=for-the-badge" alt="Tcl">
+            <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Bash">
+          </div>
+          <p>RISC-V firmware and automation for FPGA, synthesis and open-source EDA flows.</p>
+        </article>
+        <article class="language-card">
+          <span class="language-index">04 · NUMERICAL COMPUTING</span>
+          <h4>Scientific / DSP</h4>
+          <div class="stack-logos">
+            <img src="https://img.shields.io/badge/MATLAB-E16737?style=for-the-badge" alt="MATLAB">
+            <img src="https://img.shields.io/badge/GNU_Octave-0790C0?style=for-the-badge" alt="GNU Octave">
+            <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
+          </div>
+          <p>FFT/IFFT reference models, fixed-point experiments, quantization and signal-processing analysis.</p>
+        </article>
+      </div>
+
       <div class="skills-grid">
         <article class="skill-card"><span class="skill-index">A / 01</span><h3>HDL, RTL &amp; AMBA interfaces</h3><p>Digital logic and synthesizable design using Verilog, SystemVerilog and VHDL; memory-mapped peripheral interfaces and processor buses.</p><div class="skill-logos">
           <img src="https://img.shields.io/badge/Verilog-2563EB?style=flat-square" alt="Verilog"><img src="https://img.shields.io/badge/SystemVerilog-1D4ED8?style=flat-square" alt="SystemVerilog"><img src="https://img.shields.io/badge/VHDL-4338CA?style=flat-square" alt="VHDL"><img src="https://img.shields.io/badge/AXI4--Lite-0D9488?style=flat-square" alt="AXI4-Lite"><img src="https://img.shields.io/badge/APB-14B8A6?style=flat-square" alt="APB"><img src="https://img.shields.io/badge/RISC--V-334155?style=flat-square" alt="RISC-V">
@@ -265,9 +313,9 @@
           <img src="https://img.shields.io/badge/Cadence_Genus-B91C1C?style=flat-square" alt="Cadence Genus"><img src="https://img.shields.io/badge/Yosys-166534?style=flat-square" alt="Yosys"><img src="https://img.shields.io/badge/OpenROAD-0F766E?style=flat-square" alt="OpenROAD"><img src="https://img.shields.io/badge/OpenSTA-0F766E?style=flat-square" alt="OpenSTA"><img src="https://img.shields.io/badge/OpenRAM-0F766E?style=flat-square" alt="OpenRAM">
         </div><div class="skill-tags"><span>Synthesis</span><span>STA</span><span>Area</span><span>Power estimates</span><span>45 nm PDK</span></div></article>
 
-        <article class="skill-card"><span class="skill-index">C / 01</span><h3>Programming &amp; automation</h3><p>Programming, scripting, build automation, version control and Linux-based development.</p><div class="skill-logos">
-          <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python"><img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&amp;logo=c&amp;logoColor=black" alt="C"><img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++"><img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&amp;logo=gnubash&amp;logoColor=white" alt="Bash"><img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&amp;logo=linux&amp;logoColor=black" alt="Linux"><img src="https://img.shields.io/badge/Git-F05032?style=flat-square&amp;logo=git&amp;logoColor=white" alt="Git">
-        </div><div class="skill-tags"><span>RISC-V Assembly</span><span>MATLAB</span><span>GNU Octave</span><span>Tcl</span><span>GitHub Actions</span></div></article>
+        <article class="skill-card"><span class="skill-index">C / 01</span><h3>Engineering workflow &amp; automation</h3><p>Version control, repeatable build flows, Linux-based development and continuous integration for RTL repositories.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&amp;logo=linux&amp;logoColor=black" alt="Linux"><img src="https://img.shields.io/badge/Git-F05032?style=flat-square&amp;logo=git&amp;logoColor=white" alt="Git"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub"><img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions"><img src="https://img.shields.io/badge/Make-6D28D9?style=flat-square" alt="Make">
+        </div><div class="skill-tags"><span>CI workflows</span><span>Regression scripting</span><span>Build automation</span><span>Version control</span></div></article>
 
         <article class="skill-card"><span class="skill-index">C / 02</span><h3>DSP &amp; AI hardware</h3><p>Signal-processing datapaths, matrix compute, mixed precision and low-bit hardware/software co-design.</p><div class="skill-logos">
           <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch"><img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&amp;logo=numpy&amp;logoColor=white" alt="NumPy"><img src="https://img.shields.io/badge/MATLAB-E16737?style=flat-square" alt="MATLAB"><img src="https://img.shields.io/badge/FFT_IFFT-7C3AED?style=flat-square" alt="FFT and IFFT"><img src="https://img.shields.io/badge/CORDIC-6D28D9?style=flat-square" alt="CORDIC">
