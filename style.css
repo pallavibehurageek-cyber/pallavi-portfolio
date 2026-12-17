@@ -377,7 +377,7 @@ h2 em { color: #7c3aed; }
 }
 .project-content {
   align-items: stretch;
-  min-height: 100%;
+  min-height: 0;
 }
 .project-content .project-kicker {
   min-height: 2.8em;
