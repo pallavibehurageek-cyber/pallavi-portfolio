@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101c2b">
-  <meta name="description" content="Pallavi Behura — engineering portfolio in VLSI, RTL design, SystemVerilog verification, computer architecture, DSP accelerators and AI/ML hardware.">
+  <meta name="theme-color" content="#17143B">
+  <meta name="description" content="Pallavi Behura — RTL design, AMBA AXI4-Lite and APB peripheral verification, RISC-V SoC architecture, DSP accelerators, AI hardware and VLSI implementation.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pallavi Behura — Digital Hardware & RTL Design">
-  <meta property="og:description" content="Detailed projects in RTL, verification, RISC-V SoC design, DSP accelerators and AI/ML hardware.">
+  <meta property="og:description" content="Explore RTL design, AXI4-Lite and APB peripherals, SystemVerilog verification, RISC-V SoC, FFT and AI hardware projects.">
   <meta name="author" content="Pallavi Behura">
   <title>Pallavi Behura — Digital Hardware & RTL Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   <a class="brand" href="#home" aria-label="Pallavi Behura home"><span class="brand-mark">PB</span><span>PALLAVI BEHURA</span></a>
   <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <nav class="nav-links" aria-label="Main navigation">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#process">Design process</a><a href="#skills">Toolkit</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Contact <span>↗</span></a>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#amba-ip">AMBA IP</a><a href="#process">Design process</a><a href="#skills">Toolkit</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Contact <span>↗</span></a>
   </nav>
 </header>
 
@@ -68,7 +68,7 @@
     <div class="about-layout">
       <div class="about-copy">
         <p>I’m pursuing a B.Tech in <strong>Electronics and Communication Engineering</strong> (2024–2028). My strongest current interests are VLSI/RTL design, functional verification, computer architecture and hardware acceleration.</p>
-        <p>My projects span a continuous-flow FFT/IFFT accelerator, a processor-based RISC-V SoC, memory-mapped AXI4-Lite peripheral IP and a modular SystemVerilog verification environment. I also explore hardware-aware quantization, mixed-precision arithmetic and CNN datapaths.</p>
+        <p>My projects span a continuous-flow FFT/IFFT accelerator, a processor-based RISC-V SoC, separate AXI4-Lite PWM and APB RAM peripherals, and SystemVerilog verification environments. I also explore hardware-aware quantization, mixed-precision arithmetic, systolic compute and side-channel-aware CNN datapaths.</p>
         <p>Outside my main digital-hardware focus, I have worked on embedded control, IoT, RF and antenna-related ECE projects.</p>
       </div>
       <div class="about-facts">
@@ -146,6 +146,10 @@
         </div>
       </article>
 
+      <div class="amba-intro" id="amba-ip">
+        <div><span class="section-label">AMBA PERIPHERAL IP · RTL + VERIFICATION</span><h3>Two bus interfaces. Two standalone hardware projects.</h3></div>
+        <p>Explore a programmable AXI4-Lite PWM slave and a SystemVerilog APB RAM. Each repository has its own RTL, verification collateral and documented validation boundaries.</p>
+      </div>
       <div class="project-grid">
         <article class="project-card" data-category="architecture accelerator">
           <div class="project-art art-soc"><div class="art-top"><span>PROJECT 03</span><span>COMPUTER ARCHITECTURE</span></div><div class="soc-diagram"><div class="soc-block cpu">RV32IM<br/><small>CPU</small></div><div class="soc-bus">AXI4-Lite<br/>↕<br/>APB</div><div class="soc-peripherals"><span>BRAM</span><span>Q4.4 MAC</span><span>UART</span></div></div><div class="art-bottom"><span>PICORV32</span><span>MEMORY-MAPPED I/O</span></div></div>
@@ -158,23 +162,25 @@
           </div>
         </article>
 
-        <article class="project-card" data-category="rtl">
+        <article class="project-card" id="amba-ip" data-category="rtl verification">
           <div class="project-art art-axi"><div class="art-top"><span>PROJECT 04</span><span>PERIPHERAL IP</span></div><div class="bus-diagram"><div class="bus-core">PWM<br/><small>REGISTER BANK</small></div><div class="bus-lines"><i></i><i></i><i></i><i></i><i></i></div><span>AW · W · B · AR · R</span></div><div class="art-bottom"><span>MEMORY MAPPED</span><span>PROGRAMMABLE DUTY / PERIOD</span></div></div>
           <div class="project-content">
-            <div class="project-kicker">VERILOG · AMBA AXI4-LITE · SELF-CHECKING TB</div><h3>AXI4-Lite Programmable PWM IP Core</h3>
-            <p>A synthesizable memory-mapped PWM peripheral with independent read/write control paths and configurable timing behaviour.</p>
-            <details class="project-details"><summary>Design features</summary><ul><li>Read/write channel handling across AW, W, B, AR and R.</li><li>WSTRB-aware register updates and programmable duty-cycle/period controls.</li><li>Breathing mode, status flags, interrupt output and simulation waveform captures.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/AXI4-Lite-Programmable-PWM-Peripheral-IP-Core" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+            <div class="project-kicker">VERILOG · AMBA AXI4-LITE · SYSTEMVERILOG / UVM SOURCES</div><h3>AXI4-Lite PWM Peripheral</h3>
+            <p>A synthesizable memory-mapped PWM peripheral with independent read/write FSMs, byte-strobe register updates, programmable timing and interrupt/status logic.</p>
+            <div class="project-facts"><span><b>5</b> AXI channels</span><span><b>4</b> mapped registers</span><span><b>2</b> PWM modes</span></div>
+            <details class="project-details"><summary>Design &amp; verification scope</summary><ul><li>Separate AW, W, B, AR and R channel control with independent read and write paths.</li><li>CONTROL, DUTY, STATUS and PERIOD registers; WSTRB support; fixed-duty and breathing modes; sticky overflow W1C status and PWM_IRQ.</li><li>Repository includes an RTL testbench and a separate UVM environment with driver, monitor, scoreboard, coverage, sequences, RAL and SVA sources. UVM/SVA simulator execution is still pending; known handshake and stalled-read behaviours are documented for review.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/AXI4-Lite-PWM-Peripheral-RTL-UVM-Verification" target="_blank" rel="noreferrer">Explore RTL, testbench and UVM environment <span>↗</span></a>
           </div>
         </article>
 
         <article class="project-card" data-category="verification rtl">
           <div class="project-art art-apb"><div class="art-top"><span>PROJECT 05</span><span>FUNCTIONAL VERIFICATION</span></div><div class="verify-flow"><span>GEN</span><i>→</i><span>DRV</span><i>→</i><span>DUT</span><i>→</i><span>MON</span><i>→</i><span>SCO</span></div><div class="art-bottom"><span>SYSTEMVERILOG</span><span>APB RAM</span></div></div>
           <div class="project-content">
-            <div class="project-kicker">SYSTEMVERILOG · AMBA APB · SCOREBOARD</div><h3>APB RAM — RTL Design &amp; Verification</h3>
-            <p>An APB RAM peripheral and modular SystemVerilog environment that separates stimulus generation, driving, monitoring and checking.</p>
-            <details class="project-details"><summary>Verification structure &amp; current status</summary><ul><li>Transaction-oriented stimulus with generator and driver components.</li><li>Monitor captures interface activity for expected-versus-observed checking.</li><li>Scoreboard refinement and functional debug remain ongoing; logs and waveform artifacts are available in the repository.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/SV-APB-RAM-RTL-Design-Verification" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+            <div class="project-kicker">SYSTEMVERILOG · AMBA APB · UVM-ORIENTED VERIFICATION</div><h3>APB RAM — RTL &amp; Verification</h3>
+            <p>A 32-word × 32-bit memory-mapped APB RAM with configurable wait states and a modular SystemVerilog verification environment.</p>
+            <div class="project-facts"><span><b>32 × 32</b> memory</span><span><b>0 / 1 / 2</b> wait-state cases</span><span><b>APB</b> slave</span></div>
+            <details class="project-details"><summary>Verification structure &amp; current status</summary><ul><li>Stimulus/sequences, driver, monitor, scoreboard, protocol assertions and functional-coverage sources.</li><li>Scenarios cover reset, reads/writes, read-after-write integrity, address boundaries, wait states and back-to-back transfers.</li><li>An Icarus Verilog smoke-test workflow is included. This is separate from a full UVM/SVA regression; full simulator execution and sign-off are not claimed.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/APB-RAM-RTL-UVM-Verification" target="_blank" rel="noreferrer">Explore APB RTL and verification sources <span>↗</span></a>
           </div>
         </article>
 
@@ -243,15 +249,37 @@
         <p class="heading-aside">Grouped by how they appear in my project work, rather than as one long list of technologies.</p>
       </div>
       <div class="skills-grid">
-        <article class="skill-card"><span class="skill-index">A / 01</span><h3>HDL &amp; RTL design</h3><p>Verilog, SystemVerilog, VHDL, FSMs, RTL datapaths, fixed-point arithmetic, memory-mapped registers and peripheral IP.</p><div class="skill-tags"><span>RTL</span><span>FSM</span><span>Datapaths</span><span>IP integration</span></div></article>
-        <article class="skill-card"><span class="skill-index">A / 02</span><h3>Functional verification</h3><p>SystemVerilog testbenches, transaction generators, drivers, monitors, scoreboards, assertions, self-checking tests and waveform debug.</p><div class="skill-tags"><span>Testbench</span><span>Scoreboard</span><span>Assertions</span></div></article>
-        <article class="skill-card"><span class="skill-index">A / 03</span><h3>Protocols &amp; architecture</h3><p>AMBA AXI4-Lite, AMBA APB, RISC-V, MIPS32, UART, arbitration and processor/SoC integration.</p><div class="skill-tags"><span>AXI4-Lite</span><span>APB</span><span>RISC-V</span></div></article>
-        <article class="skill-card"><span class="skill-index">B / 01</span><h3>Simulation &amp; FPGA</h3><p>Xilinx Vivado, Icarus Verilog, GTKWave, Aldec Riviera-PRO, Intel Quartus Prime and MATLAB / GNU Octave.</p><div class="skill-tags"><span>Simulation</span><span>Waveforms</span><span>FPGA flow</span></div></article>
-        <article class="skill-card"><span class="skill-index">B / 02</span><h3>Synthesis &amp; PPA</h3><p>Cadence Genus, Yosys, OpenROAD, OpenSTA, OpenRAM, timing reports, area evaluation and SAIF-based power estimation.</p><div class="skill-tags"><span>Synthesis</span><span>Timing</span><span>Area / power</span></div></article>
-        <article class="skill-card"><span class="skill-index">B / 03</span><h3>DSP &amp; accelerator design</h3><p>FFT/IFFT, CORDIC, clock gating, fixed-point datapaths, mixed precision, low-bit quantization and MAC-oriented hardware.</p><div class="skill-tags"><span>FFT</span><span>Fixed point</span><span>Quantization</span></div></article>
-        <article class="skill-card"><span class="skill-index">C / 01</span><h3>Programming &amp; scripting</h3><p>Python, C, C++, RISC-V Assembly, MATLAB, GNU Octave, Tcl and Bash / Shell.</p><div class="skill-tags"><span>Python</span><span>C / C++</span><span>Tcl</span></div></article>
-        <article class="skill-card"><span class="skill-index">C / 02</span><h3>AI/ML &amp; scientific computing</h3><p>PyTorch, Torchvision, NumPy, pandas, SciPy, Matplotlib, Jupyter and model-evaluation workflows.</p><div class="skill-tags"><span>PyTorch</span><span>NumPy</span><span>SciPy</span></div></article>
-        <article class="skill-card"><span class="skill-index">C / 03</span><h3>Embedded &amp; RF tools</h3><p>ESP32, Arduino IDE, OpenCV, MediaPipe, ANSYS HFSS and Altair FEKO.</p><div class="skill-tags"><span>Embedded</span><span>Computer vision</span><span>EM simulation</span></div></article>
+        <article class="skill-card"><span class="skill-index">A / 01</span><h3>HDL, RTL &amp; AMBA interfaces</h3><p>Digital logic and synthesizable design using Verilog, SystemVerilog and VHDL; memory-mapped peripheral interfaces and processor buses.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/Verilog-2563EB?style=flat-square" alt="Verilog"><img src="https://img.shields.io/badge/SystemVerilog-1D4ED8?style=flat-square" alt="SystemVerilog"><img src="https://img.shields.io/badge/VHDL-4338CA?style=flat-square" alt="VHDL"><img src="https://img.shields.io/badge/AXI4--Lite-0D9488?style=flat-square" alt="AXI4-Lite"><img src="https://img.shields.io/badge/APB-14B8A6?style=flat-square" alt="APB"><img src="https://img.shields.io/badge/RISC--V-334155?style=flat-square" alt="RISC-V">
+        </div><div class="skill-tags"><span>FSMs</span><span>Datapaths</span><span>Fixed-point</span><span>UART</span><span>SoC integration</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">A / 02</span><h3>Design verification</h3><p>Modular testbench architecture and functional checking, with UVM-oriented component development and protocol/property checking.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/SystemVerilog_TB-1E40AF?style=flat-square" alt="SystemVerilog testbenches"><img src="https://img.shields.io/badge/UVM-3730A3?style=flat-square" alt="UVM"><img src="https://img.shields.io/badge/SVA-6D28D9?style=flat-square" alt="SVA"><img src="https://img.shields.io/badge/Functional_Coverage-7C3AED?style=flat-square" alt="Functional coverage"><img src="https://img.shields.io/badge/Scoreboards-9333EA?style=flat-square" alt="Scoreboards">
+        </div><div class="skill-tags"><span>Drivers</span><span>Monitors</span><span>Sequences</span><span>RAL</span><span>Waveform debug</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">B / 01</span><h3>Simulation &amp; FPGA tools</h3><p>RTL simulation, waveform inspection, FPGA synthesis, implementation and timing review.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/Vivado-CC2936?style=flat-square&amp;logo=amd&amp;logoColor=white" alt="AMD Vivado"><img src="https://img.shields.io/badge/Quartus-0071C5?style=flat-square&amp;logo=intel&amp;logoColor=white" alt="Intel Quartus"><img src="https://img.shields.io/badge/Icarus_Verilog-334155?style=flat-square" alt="Icarus Verilog"><img src="https://img.shields.io/badge/GTKWave-475569?style=flat-square" alt="GTKWave"><img src="https://img.shields.io/badge/Riviera--PRO-475569?style=flat-square" alt="Riviera-PRO">
+        </div><div class="skill-tags"><span>RTL simulation</span><span>FPGA flows</span><span>Timing reports</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">B / 02</span><h3>ASIC synthesis &amp; physical design</h3><p>Logic synthesis, open-source RTL-to-GDS exploration, timing analysis and PPA evaluation.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/Cadence_Genus-B91C1C?style=flat-square" alt="Cadence Genus"><img src="https://img.shields.io/badge/Yosys-166534?style=flat-square" alt="Yosys"><img src="https://img.shields.io/badge/OpenROAD-0F766E?style=flat-square" alt="OpenROAD"><img src="https://img.shields.io/badge/OpenSTA-0F766E?style=flat-square" alt="OpenSTA"><img src="https://img.shields.io/badge/OpenRAM-0F766E?style=flat-square" alt="OpenRAM">
+        </div><div class="skill-tags"><span>Synthesis</span><span>STA</span><span>Area</span><span>Power estimates</span><span>45 nm PDK</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">C / 01</span><h3>Programming &amp; automation</h3><p>Programming, scripting, build automation, version control and Linux-based development.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python"><img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&amp;logo=c&amp;logoColor=black" alt="C"><img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++"><img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&amp;logo=gnubash&amp;logoColor=white" alt="Bash"><img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&amp;logo=linux&amp;logoColor=black" alt="Linux"><img src="https://img.shields.io/badge/Git-F05032?style=flat-square&amp;logo=git&amp;logoColor=white" alt="Git">
+        </div><div class="skill-tags"><span>RISC-V Assembly</span><span>MATLAB</span><span>GNU Octave</span><span>Tcl</span><span>GitHub Actions</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">C / 02</span><h3>DSP &amp; AI hardware</h3><p>Signal-processing datapaths, matrix compute, mixed precision and low-bit hardware/software co-design.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch"><img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&amp;logo=numpy&amp;logoColor=white" alt="NumPy"><img src="https://img.shields.io/badge/MATLAB-E16737?style=flat-square" alt="MATLAB"><img src="https://img.shields.io/badge/FFT_IFFT-7C3AED?style=flat-square" alt="FFT and IFFT"><img src="https://img.shields.io/badge/CORDIC-6D28D9?style=flat-square" alt="CORDIC">
+        </div><div class="skill-tags"><span>Radix FFT</span><span>Systolic arrays</span><span>FP4 / FP8</span><span>BFP2</span><span>Quantization</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">D / 01</span><h3>Hardware security &amp; PPA</h3><p>Side-channel evaluation and implementation analysis across protected RTL, gate-level timing and physical-design experiments.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/Arithmetic_Masking-9D174D?style=flat-square" alt="Arithmetic masking"><img src="https://img.shields.io/badge/TVLA-BE185D?style=flat-square" alt="TVLA"><img src="https://img.shields.io/badge/ADLA-DB2777?style=flat-square" alt="ADLA"><img src="https://img.shields.io/badge/SDF_Glitch_Analysis-831843?style=flat-square" alt="SDF and glitch analysis"><img src="https://img.shields.io/badge/PPA-9F1239?style=flat-square" alt="PPA">
+        </div><div class="skill-tags"><span>First / second order</span><span>Timing security</span><span>Area overhead</span><span>QIF experiments</span></div></article>
+
+        <article class="skill-card"><span class="skill-index">D / 02</span><h3>Embedded, RF &amp; lab instrumentation</h3><p>Embedded controller exposure and ECE measurement/simulation tools used in lab, RF and antenna project work.</p><div class="skill-logos">
+          <img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&amp;logo=espressif&amp;logoColor=white" alt="ESP32"><img src="https://img.shields.io/badge/Arduino-00878F?style=flat-square&amp;logo=arduino&amp;logoColor=white" alt="Arduino"><img src="https://img.shields.io/badge/ANSYS_HFSS-FFB71B?style=flat-square" alt="ANSYS HFSS"><img src="https://img.shields.io/badge/Altair_FEKO-4F46E5?style=flat-square" alt="Altair FEKO">
+        </div><div class="skill-tags"><span>DSO</span><span>Logic analyzer</span><span>Spectrum analyzer</span><span>VNA</span><span>UART / RS-232</span></div></article>
       </div>
       <p class="skills-note">Tools and methods are listed because they appear in project code, documentation or reports. This list does not imply expert-level proficiency in every item.</p>
     </div>
