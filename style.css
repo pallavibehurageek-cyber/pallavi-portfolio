@@ -354,3 +354,150 @@ h2 em { color: #7c3aed; }
 @media (max-width: 760px) {
   .amba-intro { grid-template-columns: 1fr; gap: 8px; }
 }
+
+
+/* Portfolio layout refinement: ordered projects and aligned card rows */
+.projects-section .section-heading { align-items: end; }
+.project-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  column-gap: 18px;
+  row-gap: 18px;
+}
+.project-grid .project-card {
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.project-grid .project-art {
+  height: 174px;
+  min-height: 174px;
+  flex: 0 0 174px;
+}
+.project-content {
+  align-items: stretch;
+  min-height: 100%;
+}
+.project-content .project-kicker {
+  min-height: 2.8em;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.project-content h3 {
+  min-height: 2.65em;
+  display: flex;
+  align-items: flex-start;
+}
+.project-content > p {
+  min-height: 76px;
+  flex: 1 0 auto;
+}
+.project-content .project-facts {
+  min-height: 32px;
+  align-content: flex-start;
+}
+.project-content .project-details { margin-top: 12px; }
+.project-content .project-link { margin-top: auto; padding-top: 13px; }
+
+/* A dedicated language stack visually distinct from EDA/tool cards */
+.stack-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin: -4px 0 14px;
+}
+.stack-heading .section-label { color: #6d28d9; }
+.stack-heading h3 {
+  margin: 4px 0 0;
+  color: #211743;
+  font-size: 19px;
+  letter-spacing: -.035em;
+}
+.stack-heading p {
+  max-width: 680px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+.language-stack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 30px;
+}
+.language-card {
+  min-width: 0;
+  padding: 18px 17px 17px;
+  border: 1px solid #ddd8f5;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #ffffff 0%, #f7f5ff 68%, #f0fbff 100%);
+  box-shadow: 0 6px 20px rgba(46,16,101,.035);
+}
+.language-index {
+  display: block;
+  color: #7c3aed;
+  font: 8px var(--mono);
+  letter-spacing: .09em;
+}
+.language-card h4 {
+  margin: 8px 0 11px;
+  color: #201846;
+  font-size: 13px;
+}
+.stack-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 62px;
+  align-content: flex-start;
+}
+.stack-logos img {
+  display: block;
+  max-width: 100%;
+  height: 22px;
+  border-radius: 3px;
+}
+.language-card p {
+  margin: 10px 0 0;
+  color: #62627b;
+  font-size: 9px;
+  line-height: 1.8;
+  min-height: 48px;
+}
+.skills-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+.skill-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.skill-card p { flex: 1 0 auto; }
+.skill-logos {
+  min-height: 28px;
+  align-content: flex-start;
+}
+@media (max-width: 980px) {
+  .language-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .language-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-content h3 { min-height: 2.6em; }
+}
+@media (max-width: 560px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .language-stack { grid-template-columns: 1fr; }
+  .project-grid .project-art { height: 165px; min-height: 165px; flex-basis: 165px; }
+  .project-content h3 { min-height: 0; }
+  .project-content > p { min-height: 0; }
+  .language-card p { min-height: 0; }
+  .stack-logos { min-height: 0; }
+}
