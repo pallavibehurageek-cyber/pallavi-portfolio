@@ -24,8 +24,10 @@ A ROM-free, conflict-free radix-16³ architecture exploring occupancy-driven clo
 ### 2. 8×8 Weight-Stationary Systolic Array
 A 64-processing-element SystemVerilog accelerator using weight-stationary dataflow. The repository documents directed self-checking tests (80/80 reported) and process-specific physical-design experiments on SkyWater 130 nm and ASAP7 7 nm, plus an IHP SG13G2 flow. The Caravel tapeout-track precheck is 8/13; tapeout approval, completed sign-off and fabrication are not claimed.
 
-### 3. RISC-V SoC with Custom ML Accelerator
-PicoRV32 RV32IM processor, AXI4-Lite-to-APB bridge, 8 KB BRAM, Q4.4 fixed-point 4×4 matrix accelerator, APB UART and bare-metal firmware. Repository-reported FPGA timing includes 158 MHz Fmax and +3.67 ns WNS.
+### 3. StrataSilicon — RISC-V SoC & Custom Compute Systems
+A multi-design hardware project with three distinct targets: (1) a primary PicoRV32 RV32IM SoC with AXI4-Lite-to-APB, 8 KB BRAM, APB UART/DMA peripherals and an active Q4.4 4×4 single-MAC matrix engine; (2) a separate five-stage RV32IM CPU/reference SoC with forwarding, hazard detection, branch prediction and RV32M; and (3) a separate 4×4 INT8 systolic accelerator associated with the reference-system work. The DDR3 subsystem includes a round-robin multiport arbiter, tagged read-response routing, AXI4-Lite-to-128-bit MIG adapter and dedicated fixed 4×4 matrix DMA. The DMA is not a general-purpose tensor engine. UVM environments target the five-stage core and systolic accelerator, not the primary PicoRV32 SoC. Firmware and testbench collateral are included; physical DDR3 board validation and post-integration timing closure are not claimed.
+
+[Repository](https://github.com/pallavibehurageek-cyber/RISC-V-Advanced-Microarchitecture-Systems)
 
 ### 4. AXI4-Lite PWM Peripheral
 [Repository](https://github.com/pallavibehurageek-cyber/AXI4-Lite-PWM-Peripheral-RTL-UVM-Verification)  
@@ -62,10 +64,10 @@ The live portfolio lists two DRDL project-internship engagements. The documented
 | Category | Tools and concepts |
 |---|---|
 | RTL and digital design | FSMs, datapaths, fixed-point arithmetic, memory-mapped registers, peripheral IP, SoC integration |
-| Protocols and computer architecture | AMBA AXI4-Lite, AMBA APB, RISC-V, MIPS32, UART, arbitration |
+| Protocols and computer architecture | AMBA AXI4-Lite, AMBA APB, RISC-V RV32IM, MIPS32, UART, arbitration, DDR3 MIG interfaces and DMA |
 | Verification | SystemVerilog testbenches, UVM-oriented components, transactions, drivers, monitors, scoreboards, SVA, functional coverage and waveform debug |
-| Simulation and FPGA | AMD Xilinx Vivado, Intel Quartus Prime, Icarus Verilog, GTKWave, Riviera-PRO |
-| ASIC synthesis and PPA | Cadence Genus, Yosys, OpenROAD, OpenSTA, OpenRAM, timing, area, PPA and SAIF-based power analysis |
+| Simulation and FPGA | AMD Xilinx Vivado, Intel Quartus Prime, Icarus Verilog, Verilator, GHDL, GTKWave, Riviera-PRO |
+| ASIC synthesis and PPA | Cadence Genus, Yosys, OpenROAD, OpenSTA, OpenRAM, OpenLane 2, LibreLane, KLayout, timing, area, PPA and SAIF-based power analysis |
 | DSP and AI hardware | PyTorch, Torchvision, NumPy, FFT/IFFT, CORDIC, systolic arrays, fixed-point, FP4/FP8, BFP2 and quantization |
 | Scientific computing | pandas, SciPy, Matplotlib and Jupyter |
 | Hardware security | Arithmetic masking, TVLA, ADLA, second-order analysis, SDF/glitch-aware evaluation and experimental QIF |
@@ -73,11 +75,15 @@ The live portfolio lists two DRDL project-internship engagements. The documented
 
 Tools and methods are included because they appear in the project code, documentation or reports; the list does not imply equal proficiency or completed sign-off in every flow.
 
+## Current achievement
+
+- LeetCode contest rating: **2,012 (Knight)**, profile percentile **Top 2.51%** at the time of this update. [Contest profile](https://leetcode.com/u/secrethate_123/).
+
 ## Project accuracy notes
 
 - 8×8 array metrics are process-specific block-level results; the Caravel tapeout-track precheck is 8/13, and the ASAP7 PDN analysis records an unresolved worst-case IR-drop issue. No tapeout approval or fabrication is claimed.
 - FFT/IFFT metrics are repository-reported comparisons against a reproduced baseline under the documented 45 nm flow. Power estimates are pre-clock-tree.
-- SoC timing values are taken from the documented FPGA implementation flow.
+- Earlier 158 MHz / +3.67 ns FPGA figures belong to a pre-DDR3 implementation baseline and are not presented as current integrated-SoC timing. DDR3 physical-board validation and post-integration timing closure are not claimed.
 - APB RAM functional debug and scoreboard refinement remain ongoing.
 - BFP2 full reference equivalence and timing closure remain in progress.
 - MaskCore is work in progress. No physical side-channel resistance, security certification or tapeout result is claimed.
