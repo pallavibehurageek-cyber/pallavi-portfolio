@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17143B">
-  <meta name="description" content="Pallavi Behura — RTL design, AMBA AXI4-Lite and APB peripheral verification, RISC-V SoC architecture, DSP accelerators, AI hardware and VLSI implementation.">
+  <meta name="description" content="Pallavi Behura — RTL design and verification, RISC-V SoC architecture, DSP accelerators, low-precision AI hardware, ReRAM compute-in-memory and hardware security.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pallavi Behura — Digital Hardware & RTL Design">
   <meta property="og:description" content="Explore RTL design, AXI4-Lite and APB peripherals, SystemVerilog verification, RISC-V SoC, FFT and AI hardware projects.">
@@ -30,13 +30,13 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> ELECTRONICS &amp; COMMUNICATION ENGINEERING · 2024–2028</div>
         <h1>Digital hardware.<br><em>Designed with intent.</em></h1>
-        <p class="hero-lead">I’m <strong>Pallavi Behura</strong> — a prefinal-year B.Tech ECE student exploring the path from architecture to RTL, verification and implementation. My work focuses on <strong>VLSI / RTL design, computer architecture, DSP accelerators and AI/ML hardware</strong>.</p>
+        <p class="hero-lead">I’m <strong>Pallavi Behura</strong> — a prefinal-year B.Tech ECE student exploring the path from architecture to RTL, verification and implementation. My work focuses on <strong>RTL/DV, RISC-V and SoC architecture, DSP accelerators, low-bit AI hardware, ReRAM compute-in-memory and hardware security</strong>.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Explore selected work <span>↘</span></a>
           <a class="button button-outline" href="https://github.com/pallavibehurageek-cyber" target="_blank" rel="noreferrer">GitHub ↗</a>
           <a class="button button-outline" href="https://www.linkedin.com/in/pallavi-behura-547329214/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         </div>
-        <div class="hero-topics"><span>FOCUS AREAS</span><b>RTL DESIGN</b><i>·</i><b>DESIGN VERIFICATION</b><i>·</i><b>AI/ML HARDWARE</b></div>
+        <div class="hero-topics"><span>FOCUS AREAS</span><b>RTL DESIGN</b><i>·</i><b>DESIGN VERIFICATION</b><i>·</i><b>DSP / AI HARDWARE</b><i>·</i><b>RERAM CIM</b></div>
       </div>
       <div class="hero-visual">
         <div class="visual-top"><span>ENGINEERING PIPELINE</span><span>01 — 04</span></div>
@@ -96,9 +96,31 @@
         <button class="filter" data-filter="research" aria-pressed="false">AI/ML research</button>
       </div>
 
+      <article class="project-card project-wip" data-category="research accelerator">
+          <div class="project-art art-mask"><div class="art-top"><span>PROJECT 01</span><span class="status">IN PROGRESS</span></div><div class="mask-diagram"><span>WEIGHT</span><b>×</b><span>ACTIVATION</span><b>→</b><span>PARTIAL SUM</span></div><div class="art-bottom"><span>CNN DATAPATH</span><span>ARITHMETIC MASKING</span></div></div>
+          <div class="project-content">
+            <div class="project-kicker">SYSTEMVERILOG · CNN DATAPATH · YOSYS / OPENROAD</div><h3>MaskCore — Side-Channel-Aware CNN Accelerator</h3>
+            <p>An active implementation study exploring arithmetic masking across weights, activations and partial sums in a CNN datapath.</p>
+            <div class="project-facts"><span><b>Masked</b> RTL</span><span><b>TVLA / ADLA</b> analysis</span><span><b>45 nm</b> collateral</span></div>
+            <details class="project-details"><summary>Current study scope</summary><ul><li>Understand and implement the protected datapath described in the project.</li><li>Reproduce functional checks and study the RTL structure.</li><li>Evaluate implementation overhead. No physical side-channel resistance, security certification or tapeout result is claimed.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/MaskCore-CNN-Accelerator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+          </div>
+        </article>
+
+      <article class="project-card featured-project" data-category="accelerator research">
+        <div class="project-art art-soc"><div class="art-top"><span>PROJECT 02</span><span>ANALOG CIM · RERAM</span></div><div class="soc-diagram"><div class="soc-block cpu">FP2<br/><small>2T2R CIM</small></div><div class="soc-bus">DIFFERENTIAL CROSSBAR<br/>LOADING-GAIN COMPENSATION</div><div class="soc-peripherals"><span>FP2-E1M0</span><span>NGSPICE</span><span>RTL + PYTHON</span></div></div><div class="art-bottom"><span>SYSTEMVERILOG</span><span>VERILOG-A</span></div></div>
+        <div class="featured-content"><div class="project-kicker">FP2-E1M0 · DIFFERENTIAL 2T2R RERAM · NGSPICE · VERILOG-A</div>
+          <h3>ReRAM-CIM-LGC — FP2 Differential 2T2R Compute-in-Memory Accelerator</h3>
+          <p class="project-summary">Designed and implemented an FP2-E1M0 CNN accelerator using differential 2T2R ReRAM crossbars. Built Python inference and resistive-network models, ngspice validation, Verilog-A device-model integration and SystemVerilog FP2 datapath/streaming RTL.</p>
+          <div class="metric-grid"><div><b>92.4–92.8%</b><span>MODELED FP2 DIGITAL TOP-1 ACCURACY</span></div><div><b>B=M</b><span>32–256 CONFIGURATIONS</span></div><div><b>RESNET-18</b><span>CIFAR-10 EVALUATION</span></div></div>
+          <p class="fine-print">Loading-gain-compensated modeled readout; simulation results, not silicon measurements.</p>
+          <a class="project-link" href="https://github.com/pallavibehurageek-cyber/FP2-2T2R-ReRAM-CIM-LGC" target="_blank" rel="noreferrer">Explore source, models and validation artifacts <span>↗</span></a>
+        </div>
+      </article>
+
       <article class="project-card featured-project" data-category="accelerator">
         <div class="project-art art-fft">
-          <div class="art-top"><span>PROJECT 01</span><span>DSP ARCHITECTURE</span></div>
+          <div class="art-top"><span>PROJECT 03</span><span>DSP ARCHITECTURE</span></div>
           <div class="fft-visual"><div class="fft-wave"></div><div class="fft-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fft-label">N = 4096</div></div>
           <div class="art-bottom"><span>RADIX-16³</span><span>CONTINUOUS FLOW</span><span>FFT ↔ IFFT</span></div>
         </div>
@@ -121,9 +143,31 @@
         </div>
       </article>
 
+      <article class="project-card" data-category="architecture accelerator">
+          <div class="project-art art-soc"><div class="art-top"><span>PROJECT 04</span><span>SOC &amp; MICROARCHITECTURE</span></div><div class="soc-diagram"><div class="soc-block cpu">RV32IM<br/><small>CPU</small></div><div class="soc-bus">AXI4-Lite<br/>↕<br/>APB</div><div class="soc-peripherals"><span>BRAM</span><span>DDR3 DMA</span><span>ML ENGINE</span></div></div><div class="art-bottom"><span>PICORV32</span><span>RV32IM · CUSTOM COMPUTE</span></div></div>
+          <div class="project-content">
+            <div class="project-kicker">VERILOG · SYSTEMVERILOG · AXI4-LITE · APB · DDR3</div><h3>StrataSilicon — RISC-V SoC &amp; Custom Compute Systems</h3>
+            <p>A multi-design hardware project covering a PicoRV32-based RV32IM SoC with AXI4-Lite-to-APB integration, 8 KB BRAM, a Q4.4 4×4 single-MAC matrix engine, APB peripherals and a DDR3-facing memory subsystem.</p>
+            <div class="project-facts"><span><b>8 KB</b> BRAM</span><span><b>Q4.4</b> matrix engine</span><span><b>DDR3</b> arbiter / DMA</span></div>
+            <details class="project-details"><summary>Architecture &amp; implementation notes</summary><ul><li><strong>Primary SoC:</strong> PicoRV32 RV32IM, AXI4-Lite-to-APB bridge, APB UART/DMA peripherals and a Q4.4 4×4 single-MAC accelerator. The primary accelerator is not the separate 16-PE systolic design.</li><li><strong>DDR3 subsystem:</strong> multiport round-robin arbiter with tagged read-response routing, AXI4-Lite-to-128-bit MIG adapter and a dedicated fixed 4×4 matrix DMA data path. The DMA is not a general-purpose tensor engine.</li><li><strong>Separate CPU design:</strong> standalone five-stage RV32IM core/reference SoC with forwarding, hazard detection, branch prediction and RV32M support.</li><li><strong>Separate accelerator:</strong> standalone 4×4 INT8 systolic matrix engine associated with the reference-system work, not instantiated in the primary PicoRV32 SoC.</li><li>Firmware, simulation testbenches and UVM collateral are maintained across distinct design targets. UVM environments target the five-stage core and systolic accelerator; they do not verify the primary PicoRV32 SoC. DDR3 physical-board validation and post-integration timing closure are not claimed.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/RISC-V-Advanced-Microarchitecture-Systems" target="_blank" rel="noreferrer">Explore RTL, SoC, CPU and accelerator collateral <span>↗</span></a>
+          </div>
+        </article>
+
+      <article class="project-card project-wip" data-category="accelerator research">
+          <div class="project-art art-bfp"><div class="art-top"><span>PROJECT 05</span><span class="status">IN PROGRESS</span></div><div class="bfp-grid"><span>01</span><span>10</span><span>11</span><span>00</span><span>01</span><span>10</span></div><div class="art-bottom"><span>2-BIT BFP</span><span>CHANNEL SCATTER</span></div></div>
+          <div class="project-content">
+            <div class="project-kicker">SYSTEMVERILOG · PYTORCH · QUANTIZATION</div><h3>Hessian-Guided BFP2 Quantization Accelerator</h3>
+            <p>Hardware/software co-design exploring Hessian-guided weight grouping and a 2-bit block-floating-point channel-scatter datapath.</p>
+            <div class="project-facts"><span><b>2-bit</b> BFP</span><span><b>Hessian-guided</b> grouping</span><span><b>SV + PyTorch</b> co-design</span></div>
+            <details class="project-details"><summary>Research direction &amp; limitations</summary><ul><li>Explore low-bit weight grouping using Hessian-informed analysis.</li><li>Study the SystemVerilog channel-scatter datapath against a software reference.</li><li>Full convolution-reference equivalence and timing closure remain in progress.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/Hessian-Guided-BFP2-Quantization-Accelerator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+          </div>
+        </article>
+
       <article class="project-card featured-project" data-category="accelerator architecture">
         <div class="project-art art-soc">
-          <div class="art-top"><span>PROJECT 02</span><span>AI HARDWARE / PHYSICAL DESIGN</span></div>
+          <div class="art-top"><span>PROJECT 06</span><span>AI HARDWARE / PHYSICAL DESIGN</span></div>
           <div class="soc-diagram"><div class="soc-block cpu">8 × 8<br/><small>PE ARRAY</small></div><div class="soc-bus">WEIGHT-STATIONARY<br/>DATAFLOW</div><div class="soc-peripherals"><span>64 PEs</span><span>MAC / CYCLE</span><span>RTL → GDS</span></div></div>
           <div class="art-bottom"><span>SYSTEMVERILOG</span><span>SKY130 · ASAP7</span></div>
         </div>
@@ -146,46 +190,8 @@
         </div>
       </article>
 
-      <div class="amba-intro" id="amba-ip">
-        <div><span class="section-label">AMBA PERIPHERAL IP · RTL + VERIFICATION</span><h3>Two bus interfaces. Two standalone hardware projects.</h3></div>
-        <p>Explore a programmable AXI4-Lite PWM slave and a SystemVerilog APB RAM. Each repository has its own RTL, verification collateral and documented validation boundaries.</p>
-      </div>
-      <div class="project-grid">
-        <article class="project-card" data-category="architecture accelerator">
-          <div class="project-art art-soc"><div class="art-top"><span>PROJECT 03</span><span>SOC &amp; MICROARCHITECTURE</span></div><div class="soc-diagram"><div class="soc-block cpu">RV32IM<br/><small>CPU</small></div><div class="soc-bus">AXI4-Lite<br/>↕<br/>APB</div><div class="soc-peripherals"><span>BRAM</span><span>DDR3 DMA</span><span>ML ENGINE</span></div></div><div class="art-bottom"><span>PICORV32</span><span>RV32IM · CUSTOM COMPUTE</span></div></div>
-          <div class="project-content">
-            <div class="project-kicker">VERILOG · SYSTEMVERILOG · AXI4-LITE · APB · DDR3</div><h3>StrataSilicon — RISC-V SoC &amp; Custom Compute Systems</h3>
-            <p>A multi-design hardware project covering a PicoRV32-based RV32IM SoC with AXI4-Lite-to-APB integration, 8 KB BRAM, a Q4.4 4×4 single-MAC matrix engine, APB peripherals and a DDR3-facing memory subsystem.</p>
-            <div class="project-facts"><span><b>8 KB</b> BRAM</span><span><b>Q4.4</b> matrix engine</span><span><b>DDR3</b> arbiter / DMA</span></div>
-            <details class="project-details"><summary>Architecture &amp; implementation notes</summary><ul><li><strong>Primary SoC:</strong> PicoRV32 RV32IM, AXI4-Lite-to-APB bridge, APB UART/DMA peripherals and a Q4.4 4×4 single-MAC accelerator. The primary accelerator is not the separate 16-PE systolic design.</li><li><strong>DDR3 subsystem:</strong> multiport round-robin arbiter with tagged read-response routing, AXI4-Lite-to-128-bit MIG adapter and a dedicated fixed 4×4 matrix DMA data path. The DMA is not a general-purpose tensor engine.</li><li><strong>Separate CPU design:</strong> standalone five-stage RV32IM core/reference SoC with forwarding, hazard detection, branch prediction and RV32M support.</li><li><strong>Separate accelerator:</strong> standalone 4×4 INT8 systolic matrix engine associated with the reference-system work, not instantiated in the primary PicoRV32 SoC.</li><li>Firmware, simulation testbenches and UVM collateral are maintained across distinct design targets. UVM environments target the five-stage core and systolic accelerator; they do not verify the primary PicoRV32 SoC. DDR3 physical-board validation and post-integration timing closure are not claimed.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/RISC-V-Advanced-Microarchitecture-Systems" target="_blank" rel="noreferrer">Explore RTL, SoC, CPU and accelerator collateral <span>↗</span></a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="rtl verification">
-          <div class="project-art art-axi"><div class="art-top"><span>PROJECT 04</span><span>PERIPHERAL IP</span></div><div class="bus-diagram"><div class="bus-core">PWM<br/><small>REGISTER BANK</small></div><div class="bus-lines"><i></i><i></i><i></i><i></i><i></i></div><span>AW · W · B · AR · R</span></div><div class="art-bottom"><span>MEMORY MAPPED</span><span>PROGRAMMABLE DUTY / PERIOD</span></div></div>
-          <div class="project-content">
-            <div class="project-kicker">VERILOG · AMBA AXI4-LITE · SYSTEMVERILOG / UVM SOURCES</div><h3>AXI4-Lite PWM Peripheral</h3>
-            <p>A synthesizable memory-mapped PWM peripheral with independent read/write FSMs, byte-strobe register updates, programmable timing and interrupt/status logic.</p>
-            <div class="project-facts"><span><b>5</b> AXI channels</span><span><b>4</b> mapped registers</span><span><b>2</b> PWM modes</span></div>
-            <details class="project-details"><summary>Design &amp; verification scope</summary><ul><li>Separate AW, W, B, AR and R channel control with independent read and write paths.</li><li>CONTROL, DUTY, STATUS and PERIOD registers; WSTRB support; fixed-duty and breathing modes; sticky overflow W1C status and PWM_IRQ.</li><li>Repository includes an RTL testbench and a separate UVM environment with driver, monitor, scoreboard, coverage, sequences, RAL and SVA sources. UVM/SVA simulator execution is still pending; known handshake and stalled-read behaviours are documented for review.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/AXI4-Lite-PWM-Peripheral-RTL-UVM-Verification" target="_blank" rel="noreferrer">Explore RTL, testbench and UVM environment <span>↗</span></a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="verification rtl">
-          <div class="project-art art-apb"><div class="art-top"><span>PROJECT 05</span><span>FUNCTIONAL VERIFICATION</span></div><div class="verify-flow"><span>GEN</span><i>→</i><span>DRV</span><i>→</i><span>DUT</span><i>→</i><span>MON</span><i>→</i><span>SCO</span></div><div class="art-bottom"><span>SYSTEMVERILOG</span><span>APB RAM</span></div></div>
-          <div class="project-content">
-            <div class="project-kicker">SYSTEMVERILOG · AMBA APB · UVM-ORIENTED VERIFICATION</div><h3>APB RAM — RTL &amp; Verification</h3>
-            <p>A 32-word × 32-bit memory-mapped APB RAM with configurable wait states and a modular SystemVerilog verification environment.</p>
-            <div class="project-facts"><span><b>32 × 32</b> memory</span><span><b>0 / 1 / 2</b> wait-state cases</span><span><b>APB</b> slave</span></div>
-            <details class="project-details"><summary>Verification structure &amp; current status</summary><ul><li>Stimulus/sequences, driver, monitor, scoreboard, protocol assertions and functional-coverage sources.</li><li>Scenarios cover reset, reads/writes, read-after-write integrity, address boundaries, wait states and back-to-back transfers.</li><li>An Icarus Verilog smoke-test workflow is included. This is separate from a full UVM/SVA regression; full simulator execution and sign-off are not claimed.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/APB-RAM-RTL-UVM-Verification" target="_blank" rel="noreferrer">Explore APB RTL and verification sources <span>↗</span></a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="accelerator research">
-          <div class="project-art art-evo"><div class="art-top"><span>PROJECT 06</span><span>DESIGN-SPACE EXPLORATION</span></div><div class="precision-flow"><span>FP8</span><i>→</i><span>FP4</span><i>→</i><span>FP4</span><i>→</i><span>FP8</span></div><div class="art-bottom"><span>NSGA-II</span><span>STAGE-WISE PRECISION</span></div></div>
+      <article class="project-card" data-category="accelerator research">
+          <div class="project-art art-evo"><div class="art-top"><span>PROJECT 07</span><span>DESIGN-SPACE EXPLORATION</span></div><div class="precision-flow"><span>FP8</span><i>→</i><span>FP4</span><i>→</i><span>FP4</span><i>→</i><span>FP8</span></div><div class="art-bottom"><span>NSGA-II</span><span>STAGE-WISE PRECISION</span></div></div>
           <div class="project-content">
             <div class="project-kicker">PYTHON · VERILOG · NSGA-II · DSP</div><h3>EvoFFT — Stage-Wise Mixed-Precision FFT</h3>
             <p>A Python-driven exploration framework that studies stage-wise FP4/FP8 arithmetic choices for FFT variants, balancing numerical fidelity with implementation cost.</p>
@@ -195,40 +201,31 @@
           </div>
         </article>
 
-        <article class="project-card project-wip" data-category="accelerator research">
-          <div class="project-art art-bfp"><div class="art-top"><span>PROJECT 07</span><span class="status">IN PROGRESS</span></div><div class="bfp-grid"><span>01</span><span>10</span><span>11</span><span>00</span><span>01</span><span>10</span></div><div class="art-bottom"><span>2-BIT BFP</span><span>CHANNEL SCATTER</span></div></div>
+      <article class="project-card" data-category="rtl verification">
+          <div class="project-art art-axi"><div class="art-top"><span>PROJECT 08</span><span>PERIPHERAL IP</span></div><div class="bus-diagram"><div class="bus-core">PWM<br/><small>REGISTER BANK</small></div><div class="bus-lines"><i></i><i></i><i></i><i></i><i></i></div><span>AW · W · B · AR · R</span></div><div class="art-bottom"><span>MEMORY MAPPED</span><span>PROGRAMMABLE DUTY / PERIOD</span></div></div>
           <div class="project-content">
-            <div class="project-kicker">SYSTEMVERILOG · PYTORCH · QUANTIZATION</div><h3>Hessian-Guided BFP2 Quantization Accelerator</h3>
-            <p>Hardware/software co-design exploring Hessian-guided weight grouping and a 2-bit block-floating-point channel-scatter datapath.</p>
-            <div class="project-facts"><span><b>2-bit</b> BFP</span><span><b>Hessian-guided</b> grouping</span><span><b>SV + PyTorch</b> co-design</span></div>
-            <details class="project-details"><summary>Research direction &amp; limitations</summary><ul><li>Explore low-bit weight grouping using Hessian-informed analysis.</li><li>Study the SystemVerilog channel-scatter datapath against a software reference.</li><li>Full convolution-reference equivalence and timing closure remain in progress.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/Hessian-Guided-BFP2-Quantization-Accelerator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+            <div class="project-kicker">VERILOG · AMBA AXI4-LITE · SYSTEMVERILOG / UVM SOURCES</div><h3>AXI4-Lite PWM Peripheral</h3>
+            <p>A synthesizable memory-mapped PWM peripheral with independent read/write FSMs, byte-strobe register updates, programmable timing and interrupt/status logic.</p>
+            <div class="project-facts"><span><b>5</b> AXI channels</span><span><b>4</b> mapped registers</span><span><b>2</b> PWM modes</span></div>
+            <details class="project-details"><summary>Design &amp; verification scope</summary><ul><li>Separate AW, W, B, AR and R channel control with independent read and write paths.</li><li>CONTROL, DUTY, STATUS and PERIOD registers; WSTRB support; fixed-duty and breathing modes; sticky overflow W1C status and PWM_IRQ.</li><li>Repository includes an RTL testbench and a separate UVM environment with driver, monitor, scoreboard, coverage, sequences, RAL and SVA sources. UVM/SVA simulator execution is still pending; known handshake and stalled-read behaviours are documented for review.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/AXI4-Lite-PWM-Peripheral-RTL-UVM-Verification" target="_blank" rel="noreferrer">Explore RTL, testbench and UVM environment <span>↗</span></a>
           </div>
         </article>
 
-        <article class="project-card project-wip" data-category="research accelerator">
-          <div class="project-art art-mask"><div class="art-top"><span>PROJECT 08</span><span class="status">IN PROGRESS</span></div><div class="mask-diagram"><span>WEIGHT</span><b>×</b><span>ACTIVATION</span><b>→</b><span>PARTIAL SUM</span></div><div class="art-bottom"><span>CNN DATAPATH</span><span>ARITHMETIC MASKING</span></div></div>
+      <article class="project-card" data-category="verification rtl">
+          <div class="project-art art-apb"><div class="art-top"><span>PROJECT 09</span><span>FUNCTIONAL VERIFICATION</span></div><div class="verify-flow"><span>GEN</span><i>→</i><span>DRV</span><i>→</i><span>DUT</span><i>→</i><span>MON</span><i>→</i><span>SCO</span></div><div class="art-bottom"><span>SYSTEMVERILOG</span><span>APB RAM</span></div></div>
           <div class="project-content">
-            <div class="project-kicker">SYSTEMVERILOG · CNN DATAPATH · YOSYS / OPENROAD</div><h3>MaskCore — Side-Channel-Aware CNN Accelerator</h3>
-            <p>An active implementation study exploring arithmetic masking across weights, activations and partial sums in a CNN datapath.</p>
-            <div class="project-facts"><span><b>Masked</b> RTL</span><span><b>TVLA / ADLA</b> analysis</span><span><b>45 nm</b> collateral</span></div>
-            <details class="project-details"><summary>Current study scope</summary><ul><li>Understand and implement the protected datapath described in the project.</li><li>Reproduce functional checks and study the RTL structure.</li><li>Evaluate implementation overhead. No physical side-channel resistance, security certification or tapeout result is claimed.</li></ul></details>
-            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/MaskCore-CNN-Accelerator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+            <div class="project-kicker">SYSTEMVERILOG · AMBA APB · UVM-ORIENTED VERIFICATION</div><h3>APB RAM — RTL &amp; Verification</h3>
+            <p>A 32-word × 32-bit memory-mapped APB RAM with configurable wait states and a modular SystemVerilog verification environment.</p>
+            <div class="project-facts"><span><b>32 × 32</b> memory</span><span><b>0 / 1 / 2</b> wait-state cases</span><span><b>APB</b> slave</span></div>
+            <details class="project-details"><summary>Verification structure &amp; current status</summary><ul><li>Stimulus/sequences, driver, monitor, scoreboard, protocol assertions and functional-coverage sources.</li><li>Scenarios cover reset, reads/writes, read-after-write integrity, address boundaries, wait states and back-to-back transfers.</li><li>An Icarus Verilog smoke-test workflow is included. This is separate from a full UVM/SVA regression; full simulator execution and sign-off are not claimed.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/APB-RAM-RTL-UVM-Verification" target="_blank" rel="noreferrer">Explore APB RTL and verification sources <span>↗</span></a>
           </div>
         </article>
-
-
-      </div>
-
-      <div class="additional-work">
-        <div><span class="additional-label">ALSO IN THE REPOSITORY</span><h3>Additional digital design</h3></div>
-        <p><a href="https://github.com/pallavibehurageek-cyber/Weighted-Round-Robin-Arbiter-Verilog">Weighted Round-Robin Arbiter</a> · <a href="https://github.com/pallavibehurageek-cyber/RISC-MIPS32-CPU-Verilog">5-stage MIPS32 CPU</a> · <a href="https://github.com/pallavibehurageek-cyber/8-bit-RTL-UART-Communication-System">8-bit UART</a> · <a href="https://github.com/pallavibehurageek-cyber/electronic-voting-machine-using-verilog-in-xilinx-vivado">Verilog Voting Machine</a> · <a href="https://github.com/pallavibehurageek-cyber/128-Point-Fixed-Point-FFT-Hardware-Accelerator">128-point FFT RTL</a> <small>(simulation and numerical verification pending)</small>.</p>
-        <a class="text-link" href="https://github.com/pallavibehurageek-cyber?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a>
-      </div>
     </div>
   </section>
 
-  <section class="process-section" id="process">
+<section class="process-section" id="process">
     <div class="section-wrap">
       <div class="section-heading">
         <div><div class="section-label"><span>03</span> HOW I APPROACH HARDWARE</div><h2>From specification <em>to evidence.</em></h2></div>
