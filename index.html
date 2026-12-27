@@ -88,7 +88,7 @@
       </div>
 
       <div class="project-filters" role="group" aria-label="Filter projects">
-        <button class="filter active" data-filter="all" aria-pressed="true">All work <span>08</span></button>
+        <button class="filter active" data-filter="all" aria-pressed="true">All work <span>09</span></button>
         <button class="filter" data-filter="rtl" aria-pressed="false">RTL &amp; IP</button>
         <button class="filter" data-filter="verification" aria-pressed="false">Verification</button>
         <button class="filter" data-filter="architecture" aria-pressed="false">Architecture</button>
@@ -214,6 +214,22 @@
             <div class="project-facts"><span><b>Masked</b> RTL</span><span><b>TVLA / ADLA</b> analysis</span><span><b>45 nm</b> collateral</span></div>
             <details class="project-details"><summary>Current study scope</summary><ul><li>Understand and implement the protected datapath described in the project.</li><li>Reproduce functional checks and study the RTL structure.</li><li>Evaluate implementation overhead. No physical side-channel resistance, security certification or tapeout result is claimed.</li></ul></details>
             <a class="project-link" href="https://github.com/pallavibehurageek-cyber/MaskCore-CNN-Accelerator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="research">
+          <div class="project-art art-vsa">
+            <div class="art-top"><span>PROJECT 09</span><span>VSA RESEARCH</span></div>
+            <div class="vsa-diagram"><span>CODEBOOKS</span><i>→</i><span>SIMILARITY</span><i>→</i><span>PROJECTION</span></div>
+            <div class="art-bottom"><span>4-BIT / DEAD-ZONE</span><span>RANDOM-SIGN TIE BREAK</span></div>
+          </div>
+          <div class="project-content">
+            <div class="project-kicker">PYTHON · NUMPY · VECTOR-SYMBOLIC ARCHITECTURES</div>
+            <h3>VSA Factorizer — Projection Quantization vs. Noise</h3>
+            <p>A NumPy research study comparing 4-bit shared-exponent projection quantization with injected Gaussian noise in a simplified resonator-style vector-symbolic factorizer.</p>
+            <div class="project-facts"><span><b>300</b> trials per setting</span><span><b>4-bit</b> projection</span><span><b>~22.6%</b> zeroed entries*</span></div>
+            <details class="project-details"><summary>Experimental finding &amp; scope</summary><ul><li>In the D=1024, M=64, F=3 setting (262,144 codebook combinations), 4-bit projection quantization with random-sign handling of zeroed entries achieved 87.7% decoded recovery over 300 trials; keeping the previous signs achieved 33.3%.</li><li>Approximately 22.6% of projection entries were zeroed in that setting. The result points to confidence-gated random tie-breaking as the mechanism in this model.</li><li>This is a simplified bipolar, element-wise-binding model, not a reproduction of CogSys's circular-convolution datapath. No hardware area, energy or latency results are claimed.</li></ul></details>
+            <a class="project-link" href="https://github.com/pallavibehurageek-cyber/vsa-factorizer-quant-vs-noise" target="_blank" rel="noreferrer">Explore research code and results <span>↗</span></a>
           </div>
         </article>
       </div>
