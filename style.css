@@ -133,10 +133,6 @@ h2 em { color: var(--teal); }
 .bfp-grid span { padding: 8px 3px; border: 1px solid #b4a8e0; border-radius: 3px; color: #e0d9ff; font: 9px var(--mono); text-align: center; }
 .art-mask { background: radial-gradient(ellipse at 50% 50%, #5b3c50, transparent 68%), #2a1d2e; }
 
-.art-vsa { background: radial-gradient(ellipse at 50% 48%, #31566a, transparent 70%), #172b3a; }
-.vsa-diagram { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 25px 0; color: #d7ebef; }
-.vsa-diagram span { padding: 8px 9px; border: 1px solid #91bac5; border-radius: 3px; color: #e0f0f0; font: 7px var(--mono); }
-.vsa-diagram i { color: #9bc9d3; font: 11px var(--mono); font-style: normal; }
 
 .mask-diagram { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 25px 0; color: #efd8e2; }
 .mask-diagram span { padding: 8px 9px; border: 1px solid #d5a8bd; border-radius: 3px; font: 7px var(--mono); }
@@ -504,7 +500,6 @@ h2 em { color: #7c3aed; }
   .project-grid .project-art { height: 165px; min-height: 165px; flex-basis: 165px; }
   .project-content h3 { min-height: 0; }
   .project-content > p { min-height: 0; }
-  .vsa-diagram { justify-content: flex-start; gap: 6px; }
   .language-card p { min-height: 0; }
   .stack-logos { min-height: 0; }
 }
