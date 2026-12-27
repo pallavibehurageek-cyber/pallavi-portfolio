@@ -1,4 +1,4 @@
-# Pallavi Behura — Digital Hardware Portfolio
+# Pallavi Behura — Digital Hardware & RTL Design Portfolio
 
 An engineering portfolio focused on **VLSI / RTL design, SystemVerilog verification, computer architecture, DSP accelerators and AI/ML hardware**.
 
@@ -94,3 +94,14 @@ Tools and methods are included because they appear in the project code, document
 Built with semantic HTML, responsive CSS and vanilla JavaScript. The site includes responsive navigation, category-based project filters, expandable project notes, coloured tool badges, and an engineering-themed purple/cyan/coral visual system. It is deployed through GitHub Pages.
 
 To preview locally, clone the repository and open `index.html` in a browser.
+
+
+## Featured Projects
+
+- [MaskCore — Side-Channel-Aware CNN Accelerator](https://github.com/pallavibehurageek-cyber/MaskCore-CNN-Accelerator)
+- [ReRAM-CIM-LGC — FP2 Differential 2T2R Accelerator](https://github.com/pallavibehurageek-cyber/FP2-2T2R-ReRAM-CIM-LGC)
+- [4096-Point FFT/IFFT Accelerator](https://github.com/pallavibehurageek-cyber/Jointly-Optimized-Continuous-Flow-4096-Point-FFT-IFFT-Accelerator)
+- [StrataSilicon — RISC-V SoC & Custom Compute](https://github.com/pallavibehurageek-cyber/StrataSilicon)
+- [Hessian-Guided BFP2 Accelerator](https://github.com/pallavibehurageek-cyber/Hessian-Guided-BFP2-Quantization-Accelerator)
+- [8×8 Weight-Stationary Systolic Array](https://github.com/pallavibehurageek-cyber/8x8-Weight-Stationary-Systolic-Array)
+
